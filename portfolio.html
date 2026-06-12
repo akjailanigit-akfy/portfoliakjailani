@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Kathar Jailani | Python Fullstack Developer</title>
+    <meta
+        name="description"
+        content="Portfolio of Abdul Kathar Jailani, a Python Fullstack Developer building web applications with Django, React.js, and REST APIs."
+    >
+    <style>
+        :root {
+            --bg: #050816;
+            --bg-2: #091123;
+            --panel: rgba(10, 17, 35, 0.72);
+            --panel-strong: rgba(8, 13, 28, 0.92);
+            --text: #f4f7fb;
+            --muted: #9aa7be;
+            --line: rgba(255, 255, 255, 0.08);
+            --line-strong: rgba(110, 174, 255, 0.2);
+            --accent: #2bb8ff;
+            --accent-2: #7c5cff;
+            --accent-3: #14d6b3;
+            --shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(43, 184, 255, 0.16), transparent 26%),
+                radial-gradient(circle at top right, rgba(124, 92, 255, 0.18), transparent 24%),
+                linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0);
+            background-size: 28px 28px;
+            opacity: 0.18;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 92%);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .shell {
+            width: min(1200px, calc(100% - 28px));
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 0;
+            margin-bottom: 6px;
+            backdrop-filter: blur(18px);
+            background: linear-gradient(180deg, rgba(5, 8, 22, 0.88), rgba(5, 8, 22, 0.45));
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #fff;
+            background:
+                linear-gradient(145deg, rgba(43, 184, 255, 0.95), rgba(124, 92, 255, 0.95));
+            box-shadow: 0 16px 32px rgba(43, 184, 255, 0.25);
+        }
+
+        .brand-copy strong,
+        .section-title {
+            font-family: "Georgia", "Times New Roman", serif;
+        }
+
+        .brand-copy strong {
+            display: block;
+            font-size: 1.08rem;
+            letter-spacing: 0.01em;
+        }
+
+        .brand-copy span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .nav a {
+            padding: 11px 16px;
+            border-radius: 999px;
+            color: var(--muted);
+            transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .nav a:hover,
+        .nav a:focus-visible {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+            transform: translateY(-1px);
+            outline: none;
+        }
+
+        .nav .cta {
+            color: #fff;
+            background: linear-gradient(135deg, rgba(43, 184, 255, 0.98), rgba(124, 92, 255, 0.98));
+            box-shadow: 0 16px 32px rgba(43, 184, 255, 0.22);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+            gap: 34px;
+            align-items: center;
+            padding: 56px 0 30px;
+            min-height: 82vh;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            color: #83d9ff;
+            background: rgba(43, 184, 255, 0.08);
+            border: 1px solid rgba(43, 184, 255, 0.16);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.78rem;
+        }
+
+        .hero h1 {
+            margin: 20px 0 14px;
+            font-family: "Georgia", "Times New Roman", serif;
+            font-size: clamp(3rem, 6vw, 5.8rem);
+            line-height: 0.96;
+            letter-spacing: -0.05em;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(90deg, #fff 0%, #9edbff 34%, #6f8cff 68%, #cfd7ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-copy {
+            max-width: 640px;
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 20px;
+            min-height: 48px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .button.primary {
+            color: #04111e;
+            background: linear-gradient(135deg, #81d8ff 0%, #4db7ff 42%, #8e8bff 100%);
+            box-shadow: 0 18px 34px rgba(67, 175, 255, 0.22);
+        }
+
+        .button.secondary {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(129, 216, 255, 0.34);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pill {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+            color: #d5def0;
+            font-size: 0.94rem;
+        }
+
+        .portrait-panel {
+            position: relative;
+            min-height: 680px;
+            border-radius: calc(var(--radius-xl) + 10px);
+            background:
+                radial-gradient(circle at 50% 35%, rgba(43, 184, 255, 0.16), transparent 34%),
+                linear-gradient(180deg, rgba(12, 19, 39, 0.84), rgba(7, 11, 24, 0.96));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .portrait-panel::before {
+            content: "";
+            position: absolute;
+            inset: 24px;
+            border-radius: 28px;
+            border: 1px solid rgba(129, 216, 255, 0.16);
+            box-shadow:
+                0 0 0 1px rgba(124, 92, 255, 0.08),
+                0 0 60px rgba(43, 184, 255, 0.2),
+                0 0 90px rgba(124, 92, 255, 0.16);
+        }
+
+        .portrait-panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 12%, rgba(43, 184, 255, 0.35), transparent 18%),
+                radial-gradient(circle at 76% 18%, rgba(124, 92, 255, 0.28), transparent 18%),
+                radial-gradient(circle at 50% 82%, rgba(20, 214, 179, 0.14), transparent 18%);
+            pointer-events: none;
+        }
+
+        .portrait {
+            position: absolute;
+            inset: 24px;
+            border-radius: 28px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #10192e 0%, #070b18 100%);
+        }
+
+        .portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .badge {
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            bottom: 24px;
+            padding: 18px 18px 17px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(7, 11, 24, 0.72), rgba(7, 11, 24, 0.92));
+            border: 1px solid rgba(129, 216, 255, 0.14);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+        }
+
+        .badge strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .badge span {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .sections {
+            display: grid;
+            gap: 22px;
+            padding-bottom: 52px;
+        }
+
+        .grid-3,
+        .grid-2 {
+            display: grid;
+            gap: 20px;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(16px);
+        }
+
+        .section-title {
+            margin: 0 0 8px;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            line-height: 1.08;
+        }
+
+        .section-title .accent {
+            color: #81d8ff;
+        }
+
+        .section-lead {
+            margin: 0 0 20px;
+            color: var(--muted);
+            max-width: 760px;
+        }
+
+        .stat {
+            display: grid;
+            gap: 8px;
+            min-height: 160px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat::after {
+            content: "";
+            position: absolute;
+            inset: auto -20% -35% auto;
+            width: 160px;
+            height: 160px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(43, 184, 255, 0.16), transparent 68%);
+        }
+
+        .stat strong {
+            font-family: "Georgia", "Times New Roman", serif;
+            font-size: 2.3rem;
+            line-height: 1;
+            color: #fff;
+        }
+
+        .stat span {
+            color: var(--muted);
+        }
+
+        .info-list,
+        .timeline,
+        .project-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+        }
+
+        .info-item span {
+            color: var(--muted);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(129, 216, 255, 0.16);
+            background: rgba(43, 184, 255, 0.07);
+            color: #dff2ff;
+            font-weight: 600;
+        }
+
+        .timeline-item,
+        .project-item,
+        .service-card {
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+        }
+
+        .timeline-item {
+            padding: 18px 18px 18px 22px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 22px;
+            bottom: 22px;
+            width: 3px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+        }
+
+        .timeline-item h3,
+        .project-item strong,
+        .service-card h3 {
+            margin: 0 0 6px;
+            font-size: 1.08rem;
+        }
+
+        .timeline-item p,
+        .project-item span,
+        .service-card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .project-card {
+            display: grid;
+            gap: 16px;
+        }
+
+        .project-figure {
+            aspect-ratio: 16 / 9;
+            border-radius: 24px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(135deg, rgba(43, 184, 255, 0.18), rgba(124, 92, 255, 0.18)),
+                linear-gradient(180deg, #10192e 0%, #070b18 100%);
+            border: 1px solid rgba(129, 216, 255, 0.12);
+        }
+
+        .project-figure::before,
+        .project-figure::after {
+            content: "";
+            position: absolute;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        .project-figure::before {
+            width: 180px;
+            height: 180px;
+            right: -50px;
+            top: -46px;
+            background: radial-gradient(circle, rgba(43, 184, 255, 0.2), transparent 70%);
+        }
+
+        .project-figure::after {
+            width: 240px;
+            height: 240px;
+            left: 12%;
+            bottom: -150px;
+            background: radial-gradient(circle, rgba(124, 92, 255, 0.2), transparent 70%);
+        }
+
+        .project-figure strong {
+            display: inline-flex;
+            padding: 8px 12px;
+            margin-bottom: 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .project-figure h3 {
+            margin: 0 0 10px;
+            max-width: 10ch;
+            font-family: "Georgia", "Times New Roman", serif;
+            font-size: 2.2rem;
+            line-height: 1.06;
+        }
+
+        .project-figure p {
+            margin: 0;
+            max-width: 34ch;
+            color: var(--muted);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .service-card {
+            padding: 22px;
+            min-height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: "";
+            position: absolute;
+            inset: auto -24px -32px auto;
+            width: 110px;
+            height: 110px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(43, 184, 255, 0.13), transparent 68%);
+        }
+
+        .service-index {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            color: #95dfff;
+            font-weight: 800;
+        }
+
+        .contact-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .contact-link {
+            flex: 1 1 230px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+        }
+
+        .contact-link span {
+            color: var(--muted);
+        }
+
+        .footer {
+            padding: 8px 0 34px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 1080px) {
+            .hero,
+            .grid-3,
+            .grid-2,
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portrait-panel {
+                min-height: 560px;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .shell {
+                width: min(100% - 18px, 1200px);
+            }
+
+            .topbar {
+                position: static;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 14px;
+            }
+
+            .nav {
+                justify-content: flex-start;
+            }
+
+            .hero {
+                padding-top: 28px;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.4rem, 15vw, 4.2rem);
+            }
+
+            .portrait-panel {
+                min-height: 460px;
+            }
+
+            .portrait,
+            .portrait-panel::before {
+                inset: 14px;
+            }
+
+            .badge {
+                left: 14px;
+                right: 14px;
+                bottom: 14px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="#top" aria-label="Abdul Kathar Jailani home">
+                <span class="brand-mark">AK</span>
+                <span class="brand-copy">
+                    <strong>Abdul Kathar Jailani</strong>
+                    <span>Python Fullstack Developer</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="#top">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact" class="cta">Get in Touch</a>
+            </nav>
+        </header>
+
+        <section class="hero" id="top">
+            <div>
+                <div class="eyebrow">Welcome to my portfolio</div>
+                <h1>
+                    Hi, I'm
+                    <span>Abdul Kathar Jailani</span>
+                </h1>
+                <p class="hero-copy">
+                    Python Full Stack Developer with hands-on experience in Django, React.js, MySQL,
+                    and REST APIs. I build clean, scalable web applications and bring a practical,
+                    problem-solving mindset to every project.
+                </p>
+                <div class="actions">
+                    <a class="button primary" href="#projects">View My Work</a>
+                    <a class="button secondary" href="#contact">Get in Touch</a>
+                </div>
+                <div class="hero-meta">
+                    <span class="pill">Python</span>
+                    <span class="pill">Django + DRF</span>
+                    <span class="pill">React.js</span>
+                    <span class="pill">AWS Deployment</span>
+                </div>
+            </div>
+
+            <div class="portrait-panel" aria-label="Profile portrait">
+                <div class="portrait">
+                    <img src="portfolio-assets/abdul-kathar-jailani.png" alt="Portrait of Abdul Kathar Jailani">
+                </div>
+                <div class="badge">
+                    <strong>Full Stack Developer</strong>
+                    <span>Focused on building polished interfaces, reliable APIs, and practical user experiences.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="sections">
+            <div class="grid-3">
+                <div class="card stat">
+                    <strong>1+ Year</strong>
+                    <span>Professional experience in IT hardware, network support, and customer-facing roles.</span>
+                </div>
+                <div class="card stat">
+                    <strong>9+ Tools</strong>
+                    <span>Backend, frontend, database, API, cloud, and version control technologies.</span>
+                </div>
+                <div class="card stat">
+                    <strong>AWS Ready</strong>
+                    <span>Comfortable deploying and supporting applications in cloud environments.</span>
+                </div>
+            </div>
+
+            <div class="grid-2" id="about">
+                <article class="card">
+                    <h2 class="section-title">About <span class="accent">Me</span></h2>
+                    <p class="section-lead">
+                        Python Full Stack Developer with hands-on experience in building web applications
+                        using Python, Django, React.js, MySQL, and REST APIs. Strong foundation in
+                        full-stack development, problem-solving, and technical support, with 1+ year of
+                        professional experience in IT hardware/network support and customer-facing roles.
+                        Passionate about developing scalable applications, learning new technologies, and
+                        contributing to innovative software development teams. Currently seeking opportunities
+                        to apply and expand my skills as a Software Developer.
+                    </p>
+                    <div class="info-list">
+                        <div class="info-item"><span>Location</span><strong>Tirunelveli, Tamil Nadu, India</strong></div>
+                        <div class="info-item"><span>Email</span><strong>akjailani2000@gmail.com</strong></div>
+                        <div class="info-item"><span>Phone</span><strong>+91 9791853271</strong></div>
+                    </div>
+                </article>
+
+                <article class="card" id="services">
+                    <h2 class="section-title">Services <span class="accent">I Offer</span></h2>
+                    <p class="section-lead">
+                        A practical set of development services shaped around full-stack delivery, clean code,
+                        and dependable support.
+                    </p>
+                    <div class="service-grid">
+                        <div class="service-card">
+                            <span class="service-index">01</span>
+                            <h3>Web Apps</h3>
+                            <p>Full-stack applications with Django, React, and structured backend logic.</p>
+                        </div>
+                        <div class="service-card">
+                            <span class="service-index">02</span>
+                            <h3>API Development</h3>
+                            <p>REST APIs, authentication flows, and data handling with DRF and Postman.</p>
+                        </div>
+                        <div class="service-card">
+                            <span class="service-index">03</span>
+                            <h3>Deployment</h3>
+                            <p>Cloud-ready setups, AWS EC2 deployment, and practical release support.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="grid-2" id="skills">
+                <article class="card">
+                    <h2 class="section-title">Skills</h2>
+                    <p class="section-lead">
+                        Tools and technologies I use to build reliable products and keep development organized.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">Python</span>
+                        <span class="chip">Django</span>
+                        <span class="chip">DRF</span>
+                        <span class="chip">React.js</span>
+                        <span class="chip">JavaScript</span>
+                        <span class="chip">HTML</span>
+                        <span class="chip">CSS</span>
+                        <span class="chip">Bootstrap</span>
+                        <span class="chip">MySQL</span>
+                        <span class="chip">PostgreSQL</span>
+                        <span class="chip">Git</span>
+                        <span class="chip">GitHub</span>
+                        <span class="chip">AWS</span>
+                        <span class="chip">Postman</span>
+                        <span class="chip">REST APIs</span>
+                    </div>
+                </article>
+
+                <article class="card" id="education">
+                    <h2 class="section-title">Education</h2>
+                    <p class="section-lead">
+                        My path combines formal education with focused software training.
+                    </p>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h3>Python Full Stack Development</h3>
+                            <p>Login360, Velachery | 2026</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>Bachelor of Arts (B.A.)</h3>
+                            <p>Sadakathullah Appa College | 2024</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="grid-2" id="projects">
+                <article class="card project-card">
+                    <div class="project-figure">
+                        <strong>Featured Project</strong>
+                        <h3>E-Commerce Website</h3>
+                        <p>
+                            Built using Python, Django, React.js, and MySQL with user authentication,
+                            product management, cart flow, and order processing.
+                        </p>
+                    </div>
+                    <div class="project-list">
+                        <div class="project-item">
+                            <strong>Core Features</strong>
+                            <span>User authentication, product management, cart, and order processing.</span>
+                        </div>
+                        <div class="project-item">
+                            <strong>Tech Stack</strong>
+                            <span>Python, Django, React.js, MySQL, REST APIs.</span>
+                        </div>
+                        <div class="project-item">
+                            <strong>Deployment</strong>
+                            <span>Deployed on AWS EC2.</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" id="contact">
+                    <h2 class="section-title">Contact</h2>
+                    <p class="section-lead">
+                        If you're looking for a developer who can work across backend, frontend, and support
+                        workflows, I would love to connect.
+                    </p>
+                    <div class="contact-strip">
+                        <a class="contact-link" href="mailto:akjailani2000@gmail.com">
+                            <span>Email</span>
+                            <strong>akjailani2000@gmail.com</strong>
+                        </a>
+                        <a class="contact-link" href="tel:+919791853271">
+                            <span>Phone</span>
+                            <strong>+91 9791853271</strong>
+                        </a>
+                        <a class="contact-link" href="https://linkedin.com/in/akjailani09" target="_blank" rel="noreferrer">
+                            <span>LinkedIn</span>
+                            <strong>linkedin.com/in/akjailani09</strong>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Built for Abdul Kathar Jailani.
+        </footer>
+    </main>
+</body>
+</html>
